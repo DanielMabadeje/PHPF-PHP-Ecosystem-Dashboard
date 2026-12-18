@@ -29,7 +29,7 @@ def link_of(cell):
 
 def num(cell):
     s = clean(cell).replace(",", "").replace("%", "").replace("*", "").strip()
-    if s in ("", "—", "-"):
+    if s.lower() in ("", "—", "-", "n/a"):
         return ""
     return float(s) if "." in s else int(s)
 
@@ -39,7 +39,7 @@ def read_tables(path):
     out, sec, i = [], "", 0
     while i < len(lines):
         if lines[i].startswith("#"):
-            sec = lines[i].strip("# ").strip()
+            sec = lines[i].lstrip("#").strip()
         if lines[i].startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|$", lines[i + 1]):
             j = i + 2
             while j < len(lines) and lines[j].startswith("|"):
@@ -176,6 +176,91 @@ def main():
     write("top_long_running_php.csv",
           ["rank", "project", "url", "stars", "started", "start_source", "months_running", "last_push", "score", "what_it_is"],
           out, files, "reports/top-long-running-php.md", "The first hundred (+ descriptions from 'The ten')")
+
+    # ---- New repositories on GitHub by year, eight languages
+    ry = R / "repositories-by-year-languages.md"
+    languages = ["PHP", "Python", "JavaScript", "TypeScript", "Ruby", "Java", "C#", "Go"]
+    out = []
+    for language in languages:
+        for nth, population in ((0, "all"), (1, "stars10")):
+            h, rows = table(ry, language, nth, expect_rows=19)
+            if len(h) != 10:
+                sys.exit(f"ERROR: {ry.name} / {language!r} table #{nth}: expected 10 columns, found {len(h)}")
+            for r in rows:
+                label = clean(r[0])
+                m = re.match(r"^(\d{4})", label)
+                if not m:
+                    sys.exit(f"ERROR: {ry.name} / {language!r}: cannot read year from {label!r}")
+                year = int(m.group(1))
+                out.append([
+                    language, population, year, "yes" if "to " in label else "no",
+                    num(r[1]),
+                    num(r[2]), num(r[3]),
+                    num(r[4]), num(r[5]),
+                    num(r[6]), num(r[7]),
+                    num(r[8]), num(r[9]),
+                ])
+    write("github_repositories_by_year_languages.csv",
+          ["language", "population", "year", "partial_year",
+           "new_repositories", "archived", "archived_share_pct",
+           "quiet_12m", "quiet_12m_share_pct", "active", "active_share_pct",
+           "stopped_by_following_year", "stopped_share_pct"],
+          out, files, "reports/repositories-by-year-languages.md",
+          "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go)",
+          "population all or stars10 (at least 10 stars today); 2026 counted to 15 December; stopped is blank for 2026")
+
+    # ---- The first two years of a Packagist package
+    pk = R / "package-first-two-years.md"
+    h, rows = table(pk, "The three grades", expect_rows=3)
+    write("package_grades.csv",
+          ["grade", "packages", "median_downloads_weeks_1_4", "median_downloads_weeks_101_104",
+           "median_week_of_peak", "median_weeks_at_zero"],
+          [[clean(r[0]), num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5])] for r in rows], files,
+          "reports/package-first-two-years.md", "The three grades",
+          "medians; grades A/B sampled from sorted lists and C from random pages, so group sizes are not a sample")
+    h, rows = table(pk, "A tendency in week one, not a separation", expect_rows=3)
+    write("package_early_downloads.csv",
+          ["group_name", "packages", "p25_week1_4_downloads", "median_week1_4_downloads", "p75_week1_4_downloads"],
+          [[clean(r[0]), num(r[1]), num(r[2]), num(r[3]), num(r[4])] for r in rows], files,
+          "reports/package-first-two-years.md", "A tendency in week one, not a separation")
+    h, rows = table(pk, "The trajectories are the same shape", 0, expect_rows=6)
+    write("package_trajectory_shape.csv",
+          ["week", "a_adopted_pct", "b_partly_adopted_pct"],
+          [[num(r[0]), num(r[1]), num(r[2])] for r in rows], files,
+          "reports/package-first-two-years.md", "The trajectories are the same shape (normalised)",
+          "median share of the package's own weeks 101 to 104 level, already reached by that week")
+    h, rows = table(pk, "The trajectories are the same shape", 1, expect_rows=7)
+    write("package_trajectory_levels.csv",
+          ["week", "a_adopted_downloads", "b_partly_adopted_downloads", "ratio"],
+          [[num(r[0]), num(r[1]), num(r[2]), num(r[3])] for r in rows], files,
+          "reports/package-first-two-years.md", "The trajectories are the same shape (levels)",
+          "median weekly downloads")
+    h, rows = table(pk, "The exceptions, and why they are not encouraging", 0, expect_rows=2)
+    write("package_reversals.csv",
+          ["movement", "packages", "share_pct"],
+          [[clean(r[0]), num(r[1]), num(r[2])] for r in rows], files,
+          "reports/package-first-two-years.md", "The exceptions, and why they are not encouraging (reversals)")
+    h, rows = table(pk, "The exceptions, and why they are not encouraging", 1, expect_rows=5)
+    write("package_jump_weeks.csv",
+          ["weeks", "risers", "share_pct"],
+          [[clean(r[0]), num(r[1]), num(r[2])] for r in rows], files,
+          "reports/package-first-two-years.md", "The exceptions, and why they are not encouraging (jump weeks)")
+    h, rows = table(pk, "The exceptions, and why they are not encouraging", 2, expect_rows=15)
+    write("package_largest_risers.csv",
+          ["package", "url", "downloads_weeks_1_4", "downloads_weeks_101_104", "jump_week"],
+          [[clean(r[0]), link_of(r[0]), num(r[1]), num(r[2]), num(r[3])] for r in rows], files,
+          "reports/package-first-two-years.md", "The exceptions, and why they are not encouraging (largest risers)")
+    h, rows = table(pk, "Does the author explain the head start?", 0, expect_rows=3)
+    write("package_vendor_groups.csv",
+          ["group_name", "packages", "p25_week1_downloads", "median_week1_downloads", "p75_week1_downloads", "single_package_vendor_pct"],
+          [[clean(r[0]), num(r[1]), num(r[2]), num(r[3]), num(r[4]), num(r[5])] for r in rows], files,
+          "reports/package-first-two-years.md", "Does the author explain the head start? (by grade group)")
+    h, rows = table(pk, "Does the author explain the head start?", 1, expect_rows=5)
+    write("package_vendor_size.csv",
+          ["vendor_package_band", "packages", "week_one_downloads", "pct_graded_a"],
+          [[clean(r[0]), num(r[1]), num(r[2]), num(r[3])] for r in rows], files,
+          "reports/package-first-two-years.md", "Does the author explain the head start? (by vendor size)",
+          "vendor package counts are today's, not at first release")
 
     stamp = datetime.date.today().isoformat()
     for name, m in files.items():

@@ -58,13 +58,39 @@ published SIG research reports, whose studies (GitHub API, Stack Exchange, HTTP 
 regenerates `dashboard/sources/php/` from them with `combine.sh`, and that folder is git-ignored. A CSV placed only in `dashboard/sources/php/` works on your machine and
 fails in CI with "Table with name ... does not exist".
 
+## Run your own copy
+
+The committed data is enough to build and run the whole dashboard. BigQuery is only needed if you want to refresh the HTTP Archive tables.
+
+### Locally
+
+```bash
+git clone https://github.com/DanielMabadeje/PHPF-PHP-Ecosystem-Dashboard.git
+cd PHPF-PHP-Ecosystem-Dashboard
+./scripts/combine.sh
+cd dashboard
+npm ci
+npm run sources
+npm run dev          # open the URL Evidence prints, using basePath from evidence.config.yaml
+```
+
+For a production build, run `npm run build` and serve `dashboard/build/`.
+
+### Your own GitHub Pages site
+
+1. Fork this repository (or create a repo from it). If your repo keeps the name `PHPF-PHP-Ecosystem-Dashboard`, no config change is needed. If you rename it, set `deployment.basePath` in `dashboard/evidence.config.yaml` to `/<your-repo-name>` (case-sensitive); if you publish from a `<user>.github.io` repository, use `/`.
+2. In your repo, open **Settings -> Pages -> Source** and choose **GitHub Actions**.
+3. Pushes to `main` touching `dashboard/`, `data/` or `scripts/combine.sh` trigger **Deploy dashboard**. You can also run it manually from **Actions -> Deploy dashboard -> Run workflow**.
+4. The site appears at `https://<user>.github.io/<repo>/`.
+
+To also enable the scheduled/manual data refresh, follow the Google Cloud and workflow-permission steps below.
+
 ## Setup
 
 ### Prerequisites
 - Node.js 20+ and npm (for the dashboard)
 - A GitHub repository (this one)
-- A Google account (for BigQuery; the free tier is enough)
-- Optional, for running queries locally: the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud` and `bq`)
+- Optional, for refreshing data: a Google account (BigQuery free tier is enough) and the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud` and `bq`) to run queries locally
 
 ### 1. Dashboard dependencies
 

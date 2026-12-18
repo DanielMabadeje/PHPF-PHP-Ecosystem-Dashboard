@@ -18,7 +18,7 @@ Nothing is computed when you open a page, so the numbers are the same for everyo
 - [PHP applications on the web](/php-applications): how many sites run WordPress, Drupal, Magento and other
   PHP-based applications, how that has changed since 2021, and how the answer depends on how "PHP" is defined.
 - [Platforms and versions](/php-usage): platform trends, add-on adoption, and which versions of WordPress, Drupal and Magento sites run.
-- [Open source on GitHub](/open-source): Composer adoption, licences, how often a LICENSE file and `composer.json` agree, and the longest-running PHP projects.
+- [Open source on GitHub](/open-source): Composer adoption, licences, how often a LICENSE file and `composer.json` agree, new repositories by year and language, the first two years of a Packagist package, and the longest-running PHP projects.
 - [Developer community](/community): PHP's share of Stack Overflow questions over time.
 - [Glossary](/glossary): what "flagged as PHP", "named application", "crawl" and the other terms mean, with a worked example.
 

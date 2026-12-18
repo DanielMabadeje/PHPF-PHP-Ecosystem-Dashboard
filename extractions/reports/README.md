@@ -17,7 +17,9 @@ and see `pr-40-review.md` for known issues in some of them (for example, the ven
 | `scripts/collect.php` | GitHub search API | `php collect.php` (about 10 requests a minute; set a token for more) | input to `score.php` |
 | `scripts/score.php` | local, reads the files above | `php score.php` | `top_long_running_php.csv` |
 | `scripts/discrepancy.php` | GitHub API + raw.githubusercontent.com | `php discrepancy.php` (hours; writes after every cell) | `licence_vs_composer_*.csv` |
-| `scripts/cohort.php` | Packagist + ecosyste.ms APIs | `php -d memory_limit=2G cohort.php` | not charted yet |
+| `scripts/cohort.php` | Packagist + ecosyste.ms APIs | `php -d memory_limit=2G cohort.php` | `package_*.csv` (the study's separate `vendors.php` script is mentioned in the extraction but not published as a code block) |
+| `scripts/count.php` | GitHub search API | `php count.php` (about 25 minutes without a token; resumes from finished years) | `github_repositories_by_year_languages.csv` (PHP rows; same figures as the PHP-only report) |
+| `scripts/count_languages.php` | GitHub search API | `php count_languages.php` (about 4–5 hours without a token; optional minutes argument; resumes) | `github_repositories_by_year_languages.csv` |
 
 ## Checking a rerun against the published numbers
 

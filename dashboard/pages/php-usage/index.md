@@ -18,5 +18,5 @@ How are PHP platforms spread across the public web, and how current are the vers
 The platform and family pages use the five mobile, root-page HTTP Archive crawls kept in this repository, refreshed by the project's query runner.
 The CMS version pages use published 2025 and 2026 report snapshots, which the runner does not refresh.
 
-For open-source repositories (Composer, licences, long-running projects) see [Open source on GitHub](/open-source). For Stack Overflow see
+For open-source repositories (Composer, licences, new repositories by year, package adoption, long-running projects) see [Open source on GitHub](/open-source). For Stack Overflow see
 [Developer community](/community). For definitions and limitations, see the [glossary](/glossary).

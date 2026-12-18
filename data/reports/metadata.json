@@ -24,6 +24,15 @@
     "sig_ambassadors_commit": "unrecorded",
     "source_file": "reports/composer-adoption.md"
   },
+  "github_repositories_by_year_languages.csv": {
+    "imported_on": "2026-12-18",
+    "note": "population all or stars10 (at least 10 stars today); 2026 counted to 15 December; stopped is blank for 2026",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/repositories-by-year-languages.md",
+    "rows": 304,
+    "section": "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/repositories-by-year-languages.md"
+  },
   "licence_vs_composer_by_licence.csv": {
     "imported_on": "2026-11-01",
     "note": "weighted total row dropped",
@@ -50,6 +59,87 @@
     "section": "The answer",
     "sig_ambassadors_commit": "unrecorded",
     "source_file": "reports/licence-file-vs-composer.md"
+  },
+  "package_early_downloads.csv": {
+    "imported_on": "2026-12-18",
+    "note": "",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 3,
+    "section": "A tendency in week one, not a separation",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_grades.csv": {
+    "imported_on": "2026-12-18",
+    "note": "medians; grades A/B sampled from sorted lists and C from random pages, so group sizes are not a sample",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 3,
+    "section": "The three grades",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_jump_weeks.csv": {
+    "imported_on": "2026-12-18",
+    "note": "",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 5,
+    "section": "The exceptions, and why they are not encouraging (jump weeks)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_largest_risers.csv": {
+    "imported_on": "2026-12-18",
+    "note": "",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 15,
+    "section": "The exceptions, and why they are not encouraging (largest risers)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_reversals.csv": {
+    "imported_on": "2026-12-18",
+    "note": "",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 2,
+    "section": "The exceptions, and why they are not encouraging (reversals)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_trajectory_levels.csv": {
+    "imported_on": "2026-12-18",
+    "note": "median weekly downloads",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 7,
+    "section": "The trajectories are the same shape (levels)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_trajectory_shape.csv": {
+    "imported_on": "2026-12-18",
+    "note": "median share of the package's own weeks 101 to 104 level, already reached by that week",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 6,
+    "section": "The trajectories are the same shape (normalised)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_vendor_groups.csv": {
+    "imported_on": "2026-12-18",
+    "note": "",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 3,
+    "section": "Does the author explain the head start? (by grade group)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
+  },
+  "package_vendor_size.csv": {
+    "imported_on": "2026-12-18",
+    "note": "vendor package counts are today's, not at first release",
+    "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
+    "rows": 5,
+    "section": "Does the author explain the head start? (by vendor size)",
+    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "source_file": "reports/package-first-two-years.md"
   },
   "php_licence_families.csv": {
     "imported_on": "2026-11-01",

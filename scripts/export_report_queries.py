@@ -24,6 +24,8 @@ EXPORTS = [
     ("github-php-longevity.md",    2, "scripts/score.php",                  "PHP: ranks the collected repositories by months running x log10(stars)"),
     ("licence-file-vs-composer.md",0, "scripts/discrepancy.php",            "PHP, GitHub API: LICENSE file vs composer.json"),
     ("package-first-two-years.md", 0, "scripts/cohort.php",                 "PHP, Packagist and ecosyste.ms: first two years of a package"),
+    ("github-php-new-repositories.md", 0, "scripts/count.php",              "PHP, GitHub API: counts PHP repositories created each year by current state"),
+    ("github-new-repositories-languages.md", 0, "scripts/count_languages.php", "PHP, GitHub API: counts repositories created each year for eight languages by current state"),
 ]
 
 

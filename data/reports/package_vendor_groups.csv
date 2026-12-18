@@ -1,0 +1,4 @@
+group_name,packages,p25_week1_downloads,median_week1_downloads,p75_week1_downloads,single_package_vendor_pct
+A on dependents only,757,41,115,213,0.3
+"B, partly adopted",736,41,115,259,0.5
+"C, not adopted",163,19,62,296,2.5
