@@ -15,6 +15,29 @@ import argparse, csv, datetime, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "reports"
+LANGUAGES = ["PHP", "Python", "JavaScript", "TypeScript", "Ruby", "Java", "C#", "Go", "Rust", "Kotlin"]
+LANGUAGE_YEARS = set(range(2008, 2027))
+LANGUAGE_POPULATIONS = {"all", "stars10"}
+
+
+def validate_language_rows(rows):
+    """Fail if the imported comparison is missing or duplicates a language/year/population cell."""
+    expected = {
+        (language, population, year)
+        for language in LANGUAGES
+        for population in LANGUAGE_POPULATIONS
+        for year in LANGUAGE_YEARS
+    }
+    actual = [(r["language"], r["population"], int(r["year"])) for r in rows]
+    duplicates = len(actual) != len(set(actual))
+    missing = expected - set(actual)
+    unexpected = set(actual) - expected
+    if duplicates or missing or unexpected:
+        raise ValueError(
+            "language report coverage mismatch: "
+            f"{len(missing)} missing cells, {len(unexpected)} unexpected cells, "
+            f"{'duplicate cells present' if duplicates else 'no duplicate cells'}"
+        )
 
 
 def clean(cell):
@@ -179,9 +202,8 @@ def main():
 
     # ---- New repositories on GitHub by year, ten languages
     ry = R / "repositories-by-year-languages.md"
-    languages = ["PHP", "Python", "JavaScript", "TypeScript", "Ruby", "Java", "C#", "Go", "Rust", "Kotlin"]
     out = []
-    for language in languages:
+    for language in LANGUAGES:
         for nth, population in ((0, "all"), (1, "stars10")):
             h, rows = table(ry, language, nth, expect_rows=19)
             if len(h) != 10:
@@ -200,11 +222,12 @@ def main():
                     num(r[6]), num(r[7]),
                     num(r[8]), num(r[9]),
                 ])
-    write("github_repositories_by_year_languages.csv",
-          ["language", "population", "year", "partial_year",
+    language_header = ["language", "population", "year", "partial_year",
            "new_repositories", "archived", "archived_share_pct",
            "quiet_12m", "quiet_12m_share_pct", "active", "active_share_pct",
-           "stopped_by_following_year", "stopped_share_pct"],
+           "stopped_by_following_year", "stopped_share_pct"]
+    validate_language_rows([dict(zip(language_header, row)) for row in out])
+    write("github_repositories_by_year_languages.csv", language_header,
           out, files, "reports/repositories-by-year-languages.md",
           "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go, Rust, Kotlin)",
           "population all or stars10 (at least 10 stars today); 2026 counted to 15 December; stopped is blank for 2026")

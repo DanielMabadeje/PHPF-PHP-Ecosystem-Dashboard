@@ -6,6 +6,8 @@
     "dev": "evidence dev",
     "build": "evidence build",
     "build:strict": "evidence build:strict",
+    "test:import": "php ../tests/language_report_test.php",
+    "test:render": "evidence build",
     "preview": "evidence preview",
     "sources": "evidence sources"
   },
