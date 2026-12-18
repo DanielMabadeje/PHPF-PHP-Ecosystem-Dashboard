@@ -16,7 +16,7 @@ Each page says which report it comes from.
 - [Composer adoption](/open-source/composer): how many PHP repositories ship a `composer.json`, and how they lay it out
 - [Licences](/open-source/licences): which licences PHP projects use, permissive or copyleft
 - [LICENSE file vs composer.json](/open-source/licence-declarations): how often the two places a project states its licence agree
-- [New repositories by year](/open-source/new-repositories): how many repositories are created on GitHub each year, how PHP compares with seven other languages, and what became of them
+- [New repositories by year](/open-source/new-repositories): how many repositories are created on GitHub each year, how PHP compares with nine other languages, and what became of them
 - [The first two years of a package](/open-source/package-first-two-years): whether early Packagist downloads predict which packages get adopted, and how adoption unfolds
 - [Long-running PHP projects](/open-source/longevity): which projects have been going the longest and are still maintained
 

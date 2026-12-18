@@ -1,7 +1,7 @@
 <?php
 // Vendored verbatim from ThePHPF/SIG-ambassadors, PR #40 (commit 028950b8a7735e69ae964efbcf3c99de727585b4).
 // Source: subgroup-research/raw-data/extractions/github-new-repositories-languages.md, code block #0.
-// What it is: PHP, GitHub API: counts repositories created each year for eight languages by current state.
+// What it is: PHP, GitHub API: counts repositories created each year for ten languages by current state.
 // Written by the study's author (credit: GianfriAur). Not modified or run by this project's pipeline; see extractions/reports/README.md.
 declare(strict_types=1);
 
@@ -16,7 +16,7 @@ declare(strict_types=1);
  * creation, so the twelve months without a push run out in the following year.
  */
 
-const LANGUAGES   = ['PHP', 'Python', 'JavaScript', 'TypeScript', 'Ruby', 'Java', 'C#', 'Go'];
+const LANGUAGES   = ['PHP', 'Python', 'JavaScript', 'TypeScript', 'Ruby', 'Java', 'C#', 'Go', 'Rust', 'Kotlin'];
 const FIRST_YEAR  = 2008;
 const LAST_YEAR   = 2026;
 const LAST_DAY    = '2026-12-15';   // same end date as the PHP collection

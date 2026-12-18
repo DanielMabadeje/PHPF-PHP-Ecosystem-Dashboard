@@ -4,12 +4,12 @@ sidebar_position: 5
 sidebar_badge: snapshot
 ---
 
-**The question:** how many public repositories are created on GitHub each year, how does PHP compare with seven other languages,
+**The question:** how many public repositories are created on GitHub each year, how does PHP compare with nine other languages,
 and what became of those repositories?
 
 <Alert status="info">
-Snapshot of the SIG report <a href="https://github.com/ThePHPF/SIG-ambassadors/blob/main/subgroup-research/reports/repositories-by-year-languages.md">New repositories on GitHub, PHP and seven other languages</a>,
-collected from the GitHub REST API on 2026-12-16. 2026 is a partial year, counted to 15 December. The PHP figures match the PHP-only
+Snapshot of the SIG report <a href="https://github.com/ThePHPF/SIG-ambassadors/blob/main/subgroup-research/reports/repositories-by-year-languages.md">New repositories on GitHub, PHP and other languages</a>,
+collected from the GitHub REST API on 2026-12-16 and 17. 2026 is a partial year, counted to 15 December. The PHP figures match the PHP-only
 <a href="https://github.com/ThePHPF/SIG-ambassadors/blob/main/subgroup-research/reports/php-repositories-by-year.md">New PHP repositories on GitHub, year by year</a> report.
 Not refreshed by this project's query runner.
 </Alert>
@@ -42,7 +42,7 @@ order by year
 select
   year,
   sum(case when language = 'PHP' then new_repositories else 0 end) as php_repositories,
-  sum(new_repositories) as eight_language_repositories,
+  sum(new_repositories) as ten_language_repositories,
   round(100.0 * sum(case when language = 'PHP' then new_repositories else 0 end) / sum(new_repositories), 2) as share_pct,
   max(partial_year) as partial_year
 from ${languages_year}
@@ -192,9 +192,9 @@ order by year, state_order
 <BigValue data={php_growth} value=new_2025 title="New PHP repositories in 2025" fmt=num0 />
 <BigValue data={php_growth} value=new_2026 title="New PHP repositories in 2026 (to 15 Dec)" fmt=num0 />
 <BigValue data={php_growth} value=growth_2026_pct title="PHP change on 2025 (%)" fmt=num1 />
-<BigValue data={php_share_latest} value=share_pct title="PHP share of the eight languages, 2026 (%)" fmt=num2 />
+<BigValue data={php_share_latest} value=share_pct title="PHP share of the ten languages, 2026 (%)" fmt=num2 />
 
-The chart compares the number of new public repositories in eight languages. It uses a **logarithmic scale**, so equal vertical
+The chart compares the number of new public repositories in ten languages. It uses a **logarithmic scale**, so equal vertical
 distances mean a factor of ten, not the same number of repositories. Without it the million-repository languages at the top would
 flatten the smaller ones.
 
@@ -209,13 +209,13 @@ flatten the smaller ones.
   yLogBase=10
   yFmt=num0
   yAxisTitle="New repositories (log scale)"
-  title="New public repositories created each year, eight languages"
+  title="New public repositories created each year, ten languages"
 />
 
 ## PHP in focus
 
 PHP repositories grew from 781,957 in 2025 to 925,373 by 15 December 2026, an increase of 18.3% with two weeks of the year still
-to run. Over the same years the other seven languages grew faster, so PHP's **share** of the eight fell.
+to run. Over the same years the other nine languages grew faster, so PHP's **share** of the ten fell.
 
 <BarChart
   data={php_year}
@@ -235,8 +235,8 @@ to run. Over the same years the other seven languages grew faster, so PHP's **sh
   sort=false
   y=share_pct
   yFmt=num2
-  yAxisTitle="% of the eight languages' new repositories"
-  title="PHP's share of new repositories among the eight languages"
+  yAxisTitle="% of the ten languages' new repositories"
+  title="PHP's share of new repositories among the ten languages"
 />
 
 PHP's share peaked at <Value data={php_share_peak} column=peak_share_pct />% in <Value data={php_share_peak} column=peak_year /> and is
@@ -275,10 +275,10 @@ to go quiet.
 />
 
 Popular repositories look much healthier: among those with at least 10 stars today, PHP has 22.92% still active against 2.91% of all
-PHP repositories. PHP is third for active share in both charts, after Go and TypeScript, and second for archived share among all
-repositories, after Go.
+PHP repositories. PHP is fourth for active share among all repositories and fifth among those with at least 10 stars. Rust leads
+the all repositories chart, while Rust and TypeScript lead the 10 star chart.
 
-<DataTable data={outcomes_stars10} rows=8>
+<DataTable data={outcomes_stars10} rows=10>
   <Column id=language title="Language" />
   <Column id=new_repositories title="New repositories" fmt=num0 />
   <Column id=archived_pct title="Archived (%)" fmt=num2 />
@@ -307,7 +307,7 @@ one creation year at a time removes that effect. This chart shows repositories w
 
 The number of PHP repositories that reach 10 stars tells a different story. It peaked at 7,513 in 2017 and has fallen every year
 since, to 2,268 in 2025 and 1,834 by 15 December 2026. Recent years have had less time to collect stars, but that is true for all
-eight languages.
+ten languages.
 
 <BarChart
   data={php_stars10_year}
@@ -324,7 +324,7 @@ eight languages.
 
 **Stopped by the following year** means the last push was in the year the repository was created, so its twelve months without a
 push ran out the next year. It overlaps the three groups above and should not be added to them. The low values for 2019 and 2020
-are not specific to PHP: all eight languages drop in those cohorts.
+are not specific to PHP: all ten languages drop in those cohorts.
 
 <LineChart
   data={stopped_by_year}

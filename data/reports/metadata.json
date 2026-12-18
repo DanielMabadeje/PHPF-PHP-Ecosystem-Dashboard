@@ -16,48 +16,48 @@
     "source_file": "reports/cms-versions.md and reports/cms-versions-2026.md"
   },
   "composer_adoption.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/composer-adoption.md",
     "rows": 7,
     "section": "Results",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/composer-adoption.md"
   },
   "github_repositories_by_year_languages.csv": {
     "imported_on": "2026-12-18",
     "note": "population all or stars10 (at least 10 stars today); 2026 counted to 15 December; stopped is blank for 2026",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/repositories-by-year-languages.md",
-    "rows": 304,
-    "section": "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "rows": 380,
+    "section": "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go, Rust, Kotlin)",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/repositories-by-year-languages.md"
   },
   "licence_vs_composer_by_licence.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "weighted total row dropped",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/licence-file-vs-composer.md",
     "rows": 15,
     "section": "By licence",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/licence-file-vs-composer.md"
   },
   "licence_vs_composer_by_stars.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/licence-file-vs-composer.md",
     "rows": 4,
     "section": "By popularity",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/licence-file-vs-composer.md"
   },
   "licence_vs_composer_outcomes.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/licence-file-vs-composer.md",
     "rows": 5,
     "section": "The answer",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/licence-file-vs-composer.md"
   },
   "package_early_downloads.csv": {
@@ -66,7 +66,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 3,
     "section": "A tendency in week one, not a separation",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_grades.csv": {
@@ -75,7 +75,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 3,
     "section": "The three grades",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_jump_weeks.csv": {
@@ -84,7 +84,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 5,
     "section": "The exceptions, and why they are not encouraging (jump weeks)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_largest_risers.csv": {
@@ -93,7 +93,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 15,
     "section": "The exceptions, and why they are not encouraging (largest risers)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_reversals.csv": {
@@ -102,7 +102,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 2,
     "section": "The exceptions, and why they are not encouraging (reversals)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_trajectory_levels.csv": {
@@ -111,7 +111,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 7,
     "section": "The trajectories are the same shape (levels)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_trajectory_shape.csv": {
@@ -120,7 +120,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 6,
     "section": "The trajectories are the same shape (normalised)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_vendor_groups.csv": {
@@ -129,7 +129,7 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 3,
     "section": "Does the author explain the head start? (by grade group)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "package_vendor_size.csv": {
@@ -138,52 +138,52 @@
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/package-first-two-years.md",
     "rows": 5,
     "section": "Does the author explain the head start? (by vendor size)",
-    "sig_ambassadors_commit": "028950b8a7735e69ae964efbcf3c99de727585b4",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/package-first-two-years.md"
   },
   "php_licence_families.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/php-licences.md",
     "rows": 2,
     "section": "Families",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/php-licences.md"
   },
   "php_licences.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "family follows the report's definition (permissive list in the extraction)",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/php-licences.md",
     "rows": 15,
     "section": "Every licence",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/php-licences.md"
   },
   "so_questions_quarterly.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "two sources; they diverge after 2021 Q3",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/php-share-of-stackoverflow.md",
     "rows": 116,
     "section": "By quarter (both tables)",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/php-share-of-stackoverflow.md"
   },
   "so_questions_yearly.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/php-share-of-stackoverflow.md",
     "rows": 30,
     "section": "By year (both tables)",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/php-share-of-stackoverflow.md"
   },
   "top_long_running_php.csv": {
-    "imported_on": "2026-11-01",
+    "imported_on": "2026-12-18",
     "note": "",
     "origin": "ThePHPF/SIG-ambassadors PR #40, subgroup-research/reports/top-long-running-php.md",
     "rows": 100,
     "section": "The first hundred (+ descriptions from 'The ten')",
-    "sig_ambassadors_commit": "unrecorded",
+    "sig_ambassadors_commit": "2a7b0b428be516a41901ad0e59a4f7e5d487475c",
     "source_file": "reports/top-long-running-php.md"
   }
 }

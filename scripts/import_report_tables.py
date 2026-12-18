@@ -177,9 +177,9 @@ def main():
           ["rank", "project", "url", "stars", "started", "start_source", "months_running", "last_push", "score", "what_it_is"],
           out, files, "reports/top-long-running-php.md", "The first hundred (+ descriptions from 'The ten')")
 
-    # ---- New repositories on GitHub by year, eight languages
+    # ---- New repositories on GitHub by year, ten languages
     ry = R / "repositories-by-year-languages.md"
-    languages = ["PHP", "Python", "JavaScript", "TypeScript", "Ruby", "Java", "C#", "Go"]
+    languages = ["PHP", "Python", "JavaScript", "TypeScript", "Ruby", "Java", "C#", "Go", "Rust", "Kotlin"]
     out = []
     for language in languages:
         for nth, population in ((0, "all"), (1, "stars10")):
@@ -206,7 +206,7 @@ def main():
            "quiet_12m", "quiet_12m_share_pct", "active", "active_share_pct",
            "stopped_by_following_year", "stopped_share_pct"],
           out, files, "reports/repositories-by-year-languages.md",
-          "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go)",
+          "Every language in detail (PHP, Python, JavaScript, TypeScript, Ruby, Java, C#, Go, Rust, Kotlin)",
           "population all or stars10 (at least 10 stars today); 2026 counted to 15 December; stopped is blank for 2026")
 
     # ---- The first two years of a Packagist package
